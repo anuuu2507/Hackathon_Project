@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 50% 98%;
+    --foreground: 340 30% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 30% 20%;
+
+    --primary: 340 65% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 85% 90%;
+    --secondary-foreground: 340 30% 25%;
+
+    --muted: 30 30% 94%;
+    --muted-foreground: 340 20% 45%;
+
+    --accent: 270 45% 80%;
+    --accent-foreground: 270 40% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 30% 90%;
+    --input: 340 30% 90%;
+    --ring: 340 65% 65%;
+
+    --radius: 1.5rem;
+
+    /* Custom Feminine Shakthi Colors */
+    --rose: 340 65% 65%;
+    --rose-light: 340 70% 92%;
+    --rose-dark: 340 60% 50%;
+    --peach: 25 85% 85%;
+    --peach-light: 25 90% 95%;
+    --lavender: 270 45% 80%;
+    --lavender-light: 270 50% 95%;
+    --cream: 30 50% 98%;
+    --sage: 150 25% 75%;
+    --gold: 40 80% 55%;
+
+    /* Gradients */
+    --gradient-rose: linear-gradient(135deg, hsl(340, 70%, 70%) 0%, hsl(25, 85%, 85%) 100%);
+    --gradient-lavender: linear-gradient(135deg, hsl(270, 50%, 85%) 0%, hsl(340, 65%, 75%) 100%);
+    --gradient-peach: linear-gradient(135deg, hsl(25, 90%, 90%) 0%, hsl(340, 70%, 90%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(340, 70%, 95%) 0%, hsl(30, 50%, 98%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(340, 30%, 98%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(340 30% 50% / 0.15);
+    --shadow-card: 0 8px 30px -8px hsl(340 30% 50% / 0.12);
+    --shadow-elevated: 0 20px 50px -12px hsl(340 30% 50% / 0.2);
+    --shadow-glow: 0 0 40px hsl(340 65% 65% / 0.3);
+
+    --sidebar-background: 30 50% 98%;
+    --sidebar-foreground: 340 30% 20%;
+    --sidebar-primary: 340 65% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 45% 80%;
+    --sidebar-accent-foreground: 270 40% 25%;
+    --sidebar-border: 340 30% 90%;
+    --sidebar-ring: 340 65% 65%;
+  }
+
+  .dark {
+    --background: 340 20% 8%;
+    --foreground: 30 50% 95%;
+
+    --card: 340 20% 12%;
+    --card-foreground: 30 50% 95%;
+
+    --popover: 340 20% 12%;
+    --popover-foreground: 30 50% 95%;
+
+    --primary: 340 65% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 25% 18%;
+    --secondary-foreground: 30 50% 95%;
+
+    --muted: 340 20% 18%;
+    --muted-foreground: 340 20% 65%;
+
+    --accent: 270 35% 35%;
+    --accent-foreground: 270 50% 90%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 20% 20%;
+    --input: 340 20% 20%;
+    --ring: 340 65% 65%;
+
+    --rose-light: 340 40% 20%;
+    --peach-light: 25 40% 15%;
+    --lavender-light: 270 30% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-rose {
+    background: var(--gradient-rose);
+  }
+
+  .gradient-lavender {
+    background: var(--gradient-lavender);
+  }
+
+  .gradient-peach {
+    background: var(--gradient-peach);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-rose);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 100%;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
